@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calorie Sense</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">CS</div>
+          <div>
+            <div class="title">Calorie Sense</div>
+            <div class="subtitle" id="subtitle">Загрузка…</div>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Навигация">
+          <button class="tab is-active" data-tab="plan">План</button>
+          <button class="tab" data-tab="log">Добавить</button>
+          <button class="tab" data-tab="progress">Прогресс</button>
+          <button class="tab" data-tab="profile">Профиль</button>
+        </nav>
+      </header>
+
+      <main class="content">
+        <section class="panel is-active" id="panel-plan">
+          <div class="card">
+            <div class="card-title">План на сегодня</div>
+            <div class="grid2">
+              <div class="metric">
+                <div class="metric-label">Ккал</div>
+                <div class="metric-value" id="planCalories">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Осталось</div>
+                <div class="metric-value" id="planRemaining">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Белки</div>
+                <div class="metric-value" id="planProtein">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Жиры</div>
+                <div class="metric-value" id="planFat">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Углеводы</div>
+                <div class="metric-value" id="planCarbs">—</div>
+              </div>
+            </div>
+            <div class="hint" id="planNote"></div>
+            <div class="actions">
+              <button class="btn" id="refreshBtn">Обновить</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-log">
+          <div class="card">
+            <div class="card-title">Добавить прием пищи</div>
+            <div class="form">
+              <label class="field">
+                <span>Что съели</span>
+                <input id="mealName" type="text" placeholder="Напр. йогурт, банан" />
+              </label>
+              <label class="field">
+                <span>Калории</span>
+                <input id="mealCalories" type="number" inputmode="numeric" placeholder="Напр. 250" />
+              </label>
+              <button class="btn btn-primary" id="addMealBtn">Добавить</button>
+              <div class="hint" id="logHint"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-progress">
+          <div class="card">
+            <div class="card-title">Прогресс за сегодня</div>
+            <div class="grid2">
+              <div class="metric">
+                <div class="metric-label">Съедено</div>
+                <div class="metric-value" id="progTotal">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Цель</div>
+                <div class="metric-value" id="progTarget">—</div>
+              </div>
+              <div class="metric">
+                <div class="metric-label">Осталось</div>
+                <div class="metric-value" id="progRemaining">—</div>
+              </div>
+            </div>
+            <div class="list" id="mealList"></div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-profile">
+          <div class="card">
+            <div class="card-title">Профиль</div>
+            <div class="form">
+              <div class="row">
+                <label class="field">
+                  <span>Цель</span>
+                  <select id="goal">
+                    <option value="lose">Похудеть</option>
+                    <option value="maintain" selected>Поддерживать</option>
+                    <option value="gain">Набрать</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Пол</span>
+                  <select id="sex">
+                    <option value="male" selected>Муж</option>
+                    <option value="female">Жен</option>
+                  </select>
+                </label>
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Возраст</span>
+                  <input id="age" type="number" inputmode="numeric" placeholder="Напр. 28" />
+                </label>
+                <label class="field">
+                  <span>Рост (см)</span>
+                  <input id="heightCm" type="number" inputmode="numeric" placeholder="Напр. 176" />
+                </label>
+              </div>
+              <div class="row">
+                <label class="field">
+                  <span>Вес (кг)</span>
+                  <input id="weightKg" type="number" inputmode="numeric" placeholder="Напр. 74" />
+                </label>
+                <label class="field">
+                  <span>Активность</span>
+                  <select id="activityLevel">
+                    <option value="low" selected>Низкая</option>
+                    <option value="medium">Средняя</option>
+                    <option value="high">Высокая</option>
+                  </select>
+                </label>
+              </div>
+              <button class="btn btn-primary" id="saveProfileBtn">Сохранить</button>
+              <div class="hint" id="profileHint"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
+

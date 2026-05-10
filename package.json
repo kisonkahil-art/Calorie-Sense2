@@ -1,0 +1,13 @@
+{
+  "name": "calorie-sense-telegram",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node index.mjs",
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@vercel/kv": "^3.0.0"
+  }
+}
+
